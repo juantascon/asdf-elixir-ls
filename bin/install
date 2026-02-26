@@ -29,9 +29,15 @@ function install() {
 
   unzip "${tmp_download_dir}/${download_filename}"
   mkdir -p ./bin
-  ln -s ../language_server.sh ./bin/elixir-ls
-  ln -s ../debugger.sh ./bin/elixir-ls-debugger
   cp -fpr * "${install_path}"
+
+  mkdir -p "${install_path}/bin"
+  ln -sf ../language_server.sh "${install_path}/bin/elixir-ls"
+  if [[ -f "${install_path}/debugger.sh" ]]; then
+    ln -sf ../debugger.sh "${install_path}/bin/elixir-ls-debugger"
+  elif [[ -f "${install_path}/debug_adapter.sh" ]]; then
+    ln -sf ../debug_adapter.sh "${install_path}/bin/elixir-ls-debugger"
+  fi
 
   popd >/dev/null
   popd >/dev/null
